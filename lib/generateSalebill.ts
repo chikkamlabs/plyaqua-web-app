@@ -178,16 +178,16 @@ export async function generateSaleBillPdf({
     String(idx + 1),
     item.product_name || 'Product',
     item.product_size || 'Standard',
-    `$${(Number(item.sp) || 0).toFixed(2)}`,
+    `₹${(Number(item.sp) || 0).toFixed(2)}`,
     String(Number(item.qty) || 0),
-    `$${(Number(item.row_total) || 0).toFixed(2)}`,
+    `₹${(Number(item.row_total) || 0).toFixed(2)}`,
   ]);
 
   autoTable(doc, {
     startY: infoStartY + 46,
     margin: { left: marginX, right: marginX },
     head: [['#', 'Product Description', 'Size', 'Unit Price (SP)', 'Qty', 'Line Total']],
-    body: tableBody.length > 0 ? tableBody : [['—', 'No line items', '—', '$0.00', '0', '$0.00']],
+    body: tableBody.length > 0 ? tableBody : [['—', 'No line items', '—', '₹0.00', '0', '₹0.00']],
     theme: 'grid',
     headStyles: {
       fillColor: [11, 37, 58],
@@ -259,7 +259,7 @@ export async function generateSaleBillPdf({
   doc.text('Invoice Total:', summaryX + 4, blockY + 8);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(11, 37, 58);
-  doc.text(`$${computedTotal.toFixed(2)}`, summaryX + summaryWidth - 4, blockY + 8, {
+  doc.text(`₹${computedTotal.toFixed(2)}`, summaryX + summaryWidth - 4, blockY + 8, {
     align: 'right',
   });
 
@@ -268,7 +268,7 @@ export async function generateSaleBillPdf({
   doc.text('Amount Paid:', summaryX + 4, blockY + 15);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(16, 185, 129);
-  doc.text(`$${paidAmount.toFixed(2)}`, summaryX + summaryWidth - 4, blockY + 15, {
+  doc.text(`₹${paidAmount.toFixed(2)}`, summaryX + summaryWidth - 4, blockY + 15, {
     align: 'right',
   });
 
@@ -281,7 +281,7 @@ export async function generateSaleBillPdf({
   doc.setTextColor(11, 37, 58);
   doc.text('Balance Due:', summaryX + 4, blockY + 26.5);
   doc.setTextColor(effectiveBalance > 0 ? 220 : 18, effectiveBalance > 0 ? 38 : 184, effectiveBalance > 0 ? 38 : 176);
-  doc.text(`$${effectiveBalance.toFixed(2)}`, summaryX + summaryWidth - 4, blockY + 26.5, {
+  doc.text(`₹${effectiveBalance.toFixed(2)}`, summaryX + summaryWidth - 4, blockY + 26.5, {
     align: 'right',
   });
 
